@@ -281,7 +281,7 @@ export const WHO = {
 } as const;
 
 export const FAQ = {
-  title: "Questions",
+  title: "Questions merchants ask",
   supportLead: "Still have a question?",
   items: [
     {
@@ -325,7 +325,7 @@ export const FAQ = {
 
 export const FINAL_CTA = {
   title: ["Your orders already show", "which product to lead with."],
-  body: "Start your 7 day free trial on Shopify. Draft only. You launch. Nothing spends until you turn it on.",
+  body: "Connect your Shopify store and review your first Meta campaign draft in about a minute.",
   primary: "Start 7 day free trial",
 } as const;
 
@@ -365,10 +365,10 @@ export const PRICING_PAGE = {
     scope: "Feature",
   },
   faq: {
-    title: ["Questions"],
+    title: ["Questions merchants ask"],
   },
   closing: {
     title: ["Your orders already show", "which product to lead with."],
-    body: "Start your 7 day free trial on Shopify. Draft only. You launch. Nothing spends until you turn it on.",
+    body: "Connect your Shopify store and review your first Meta campaign draft in about a minute.",
   },
 } as const;
