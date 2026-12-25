@@ -4,1229 +4,320 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================
+   Omni Target brand tokens: Ink, Orange, White + two greys
+   ============================================================ */
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --color-ink: #080a12;
+  --color-orange: #ff6a00;
+  --color-mist: #f5f4f6;
+  --color-cloud: #ecebef;
+  --color-plinth: #c6c6ce;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary-mid: var(--primary-mid);
-  --color-primary-light: var(--primary-light);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
-  --color-paper: var(--paper);
-  --color-terminal: var(--terminal-bg);
-
+  --font-display: "Outfit", "Geist", system-ui, sans-serif;
   --font-sans: "Geist", system-ui, sans-serif;
-  --font-serif: "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Outfit", "Geist", system-ui, sans-serif;
+
+  /* All in rem: Tailwind only sorts breakpoints that share a unit. */
+  --breakpoint-tab: 45rem; /* 720px: phone layouts end here */
+  --breakpoint-nav: 60rem; /* 960px: the full menu fits */
+  --breakpoint-wide: 70rem; /* 1120px: the full desktop compositions fit */
+
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 :root {
-  --radius: 0.625rem;
-
-  --background: #08080f;
-  --foreground: #ffffff;
-  --card: #0c0c18;
-  --card-foreground: #ffffff;
-  --popover: #0c0c18;
-  --popover-foreground: #ffffff;
-
-  --primary: #6d28d9;
-  --primary-foreground: #ffffff;
-  --primary-mid: #8b5cf6;
-  --primary-light: #c4b5fd;
-
-  --secondary: #14141f;
-  --secondary-foreground: #ffffff;
-
-  --muted: #14141f;
-  --muted-foreground: rgba(255, 255, 255, 0.48);
-
-  --accent: #14141f;
-  --accent-foreground: #ffffff;
-
-  --destructive: #a14545;
-  --destructive-foreground: #ffffff;
-
-  --border: rgba(255, 255, 255, 0.07);
-  --input: rgba(255, 255, 255, 0.07);
-  --ring: #6d28d9;
-
-  --gold: #c9913a;
-  --gold-light: #f0c674;
-  --paper: #f4f2ed;
-  --terminal-bg: #0c0c18;
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #080a12;
+  --border: rgb(8 10 18 / 0.14);
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
   }
 
-  html,
+  html {
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-}
 
-/* Subtle line grid overlay — applied to dark sections */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(109, 40, 217, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(109, 40, 217, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.hero-glow {
-  position: absolute;
-  pointer-events: none;
-  top: -200px;
-  right: -200px;
-  width: 900px;
-  height: 900px;
-  background: radial-gradient(circle, rgba(109, 40, 217, 0.22) 0%, transparent 70%);
-  filter: blur(40px);
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-ink);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-.rise-in {
-  animation: rise-in 0.7s ease-out both;
-}
-
-@keyframes gold-pulse {
-  0%,
-  100% {
-    box-shadow: inset 2px 0 0 var(--gold-light);
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
-  50% {
-    box-shadow: inset 2px 0 0 rgba(240, 198, 116, 0.5);
-  }
-}
-.gold-pulse {
-  animation: gold-pulse 2.4s ease-in-out infinite;
-}
-
-/* Premium CTA */
-.cta-premium {
-  position: relative;
-  display: inline-flex;
-  padding: 1px;
-  border-radius: 12px;
-  background: linear-gradient(
-    140deg,
-    rgba(196, 181, 253, 0.55),
-    rgba(109, 40, 217, 0.25) 40%,
-    rgba(201, 145, 58, 0.5)
-  );
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 18px 40px -18px rgba(109, 40, 217, 0.65),
-    0 0 0 1px rgba(0, 0, 0, 0.4);
-  transition:
-    transform 220ms ease,
-    box-shadow 220ms ease;
-}
-.cta-premium:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 22px 50px -16px rgba(139, 92, 246, 0.8),
-    0 0 0 1px rgba(0, 0, 0, 0.4);
-}
-.cta-premium-inner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 22px 14px 26px;
-  border-radius: 11px;
-  background:
-    radial-gradient(120% 180% at 0% 0%, rgba(139, 92, 246, 0.35), transparent 55%),
-    linear-gradient(180deg, #2a1357 0%, #160a32 100%);
-  color: #fff;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  overflow: hidden;
-}
-.cta-premium-inner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%);
-  pointer-events: none;
-}
-.cta-premium-label {
-  position: relative;
-  z-index: 1;
-}
-.cta-premium-arrow {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--gold-light), var(--gold));
-  color: #1a0d2e;
-  transition: transform 220ms ease;
-}
-.cta-premium:hover .cta-premium-arrow {
-  transform: translateX(3px);
 }
 
 /* ============================================================
-   LUMEN — The Clarity Engine (scoped tokens + primitives)
-   Light-first atelier world. Grade (0 calm → 1 passage emphasis)
-   is written per frame by the journey conductor as --lumen-grade;
-   it tints the ground a whisper toward cool paper and raises the
-   indigo spotlight — never a full dark inversion. SSR defaults
-   below are the resting state. /privacy and /terms are untouched.
+   Shared type and layout primitives
    ============================================================ */
-
-.lumen {
-  /* palette — Direction §6 */
-  --lx-atelier: #fafaf8;
-  --lx-paper: #f4f2ed;
-  --lx-graphite: #17171c;
-  --lx-indigo: #3730a3;
-  --lx-indigo-deep: #312e81;
-  --lx-indigo-light: #6366f1;
-  --lx-passage: #0b0b1a;
-  --lx-passage-ink: #eae8e1;
-  --lx-gold: #f0c674;
-
-  /* live-blended by the conductor (JS): light defaults for SSR */
-  --lumen-grade: 0;
-  --lx-bg: var(--lx-atelier);
-  --lx-ink: var(--lx-graphite);
-  --lx-ink-soft: rgba(23, 23, 28, 0.72);
-  --lx-ink-faint: rgba(23, 23, 28, 0.46);
-  --lx-hairline: rgba(23, 23, 28, 0.14);
-  --lx-accent: #3730a3;
-
-  /* unified type system: Geist for display + body + UI, Geist Mono for
-     microlabels/data. --lx-serif keeps its name (display voice) so the
-     token contract with existing chambers is unchanged. */
-  --lx-serif: "Geist", system-ui, sans-serif;
-  --lx-mono: "Geist Mono", ui-monospace, monospace;
-  --lx-grotesk: "Geist", system-ui, sans-serif;
-
-  background-color: var(--lx-bg);
-  color: var(--lx-ink);
-  font-family: var(--lx-grotesk);
-  -webkit-font-smoothing: antialiased;
-  /* nothing may widen the page: clip (not hidden — sticky survives) so
-     stray overflow can never expose the document background as a strip */
-  overflow-x: clip;
-}
-
-.lumen ::selection { background: rgba(99, 102, 241, 0.22); }
-
-.lumen :focus-visible {
-  outline: 2px solid var(--lx-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* ---- layers ---- */
-.lumen-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.lumen-track { position: relative; z-index: 1; }
-
-/* the passage spotlight: emphasis without inversion — a soft indigo
-   radiance that breathes up behind the active passage as the grade
-   rises (driven per-frame by the conductor; sits above the canvas,
-   below the content) */
-.lx-spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse 92vw 72vh at 50% 44%,
-    rgba(99, 102, 241, 0.16),
-    rgba(99, 102, 241, 0.05) 46%,
-    transparent 74%
-  );
-  transition: opacity 160ms linear;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lx-spotlight { transition: none; }
-}
-
-/* a chamber section: normal document flow — the page never pauses.
-   Only the Core keeps a brief pinned dwell (.lumen-chamber-pin): its
-   spotlight passage is the one moment that earns a hold. */
-.lumen-chamber { position: relative; }
-.lumen-stage {
-  position: relative;
-  /* a near-viewport frame, not a full one — beats sit closer together
-     so the story never idles across empty paper between sections */
-  min-height: 86vh;
-  min-height: 86svh;
-  display: grid;
-  align-items: center;
-  /* narrow gutters — content uses the full width, not a centered column */
-  padding-inline: clamp(20px, 4.5vw, 84px);
-  padding-block: clamp(72px, 9vh, 128px);
-  pointer-events: none;
-}
-.lumen-stage > * { pointer-events: auto; }
-/* arrival keeps the full frame beyond phones; the pricing climax only
-   earns it on true desktop — tablets flow straight through it */
-@media (min-width: 901px) {
-  #chamber-threshold .lumen-stage {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-}
-@media (min-width: 1181px) {
-  #chamber-invitation .lumen-stage {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-}
-/* tablets are their own frame, not a scaled desktop: splits stack (or
-   narrow) here, so sections are content-tall — stages flow at natural
-   height with an editorial band of air instead of viewport-tall voids */
-@media (min-width: 641px) and (max-width: 1180px) {
-  .lumen-stage {
-    min-height: 0;
-    padding-block: clamp(64px, 8vh, 104px);
-    padding-inline: clamp(32px, 5.5vw, 72px);
-  }
-}
-/* the Core's dwell: brief — enough for the spotlight to bloom and the
-   placard to land, never long enough to stall the momentum */
-.lumen-chamber-pin { height: 150vh; height: 150svh; }
-.lumen-chamber-pin .lumen-stage {
-  position: sticky;
-  top: 0;
-  min-height: 0;
-  height: 100vh;
-  height: 100svh;
-}
-/* full-bleed inner: spans the viewport so content anchors to the edges */
-.lx-bleed { width: 100%; }
-/* editorial split: headline one side, supporting content the other */
-.lx-split {
+@utility shell {
   width: 100%;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(32px, 6vw, 110px);
-  align-items: center;
-}
-.lx-split > * { min-width: 0; max-width: 100%; }
-.lx-split-top { align-items: start; }
-@media (max-width: 900px) {
-  /* stacked: phones keep a tight 32px seam, tablets breathe a little */
-  .lx-split { grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 44px); }
-}
-
-/* the story path (the drawn brush stroke) styles itself:
-   src/experience/ui/timeline/timeline.css */
-
-/* ---- typography voices ----
-   text carries a soft halo in the page's own background colour: invisible
-   on flat ground, but it lifts every glyph off the moving world behind it
-   so content is always the highest visual priority (no scrim box needed). */
-.lx-wall {
-  font-family: var(--lx-serif);
-  font-weight: 600;
-  font-size: clamp(36px, 5.7vw, 86px);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--lx-ink);
-  text-wrap: balance;
-  max-width: 15ch;
-  margin: 0;
-  text-shadow:
-    0 0 22px var(--lx-bg),
-    0 0 44px var(--lx-bg);
-}
-.lx-wall-sm { font-size: clamp(27px, 3.6vw, 47px); max-width: min(100%, 32ch); margin-inline: auto; letter-spacing: -0.032em; }
-.lx-hero-wall {
-  max-width: min(100%, 28ch);
-  font-size: clamp(34px, 5.2vw, 76px);
+  max-width: 1248px;
   margin-inline: auto;
-}
-.lx-paradox-wall {
-  max-width: min(100%, 34ch);
-  font-size: clamp(34px, 5.2vw, 76px);
-  margin-inline: auto;
-}
-.lx-listening-wall {
-  max-width: min(100%, 28ch);
-  font-size: clamp(30px, 3.8vw, 54px);
-}
-.lx-composition-wall {
-  max-width: min(100%, 28ch);
-  font-size: clamp(30px, 4vw, 56px);
-}
-.lx-invitation-wall {
-  max-width: min(100%, 32ch);
-  font-size: clamp(34px, 5.2vw, 76px);
-  margin-inline: auto;
-}
+  padding-inline: 20px;
 
-/* the curator voice: was literary italic — Geist carries it as a measured,
-   medium-weight aside instead (no italic face; weight + tone do the work) */
-.lx-curator {
-  font-family: var(--lx-serif);
-  font-weight: 500;
-  font-size: clamp(17px, 1.9vw, 22px);
-  line-height: 1.55;
-  letter-spacing: -0.011em;
-  color: var(--lx-ink-soft);
-  max-width: 40ch;
-  text-shadow: 0 0 18px var(--lx-bg);
-}
-.lx-mono {
-  font-family: var(--lx-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--lx-ink-faint);
-}
-.lx-mono-accent { color: var(--lx-accent); }
-.lx-numeral {
-  font-family: var(--lx-serif);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-/* the reveal mask for wall-text lines (Framer animates the inner span) */
-.lx-maskline { display: block; overflow: hidden; }
-.lx-maskline > span { display: block; will-change: transform; }
-
-/* the thread writes the story: characters ink in sync with the story
-   path's tip (ui/placards/WallText + lib/journey/writing) */
-.lx-wline { display: block; }
-.lx-word { display: inline-block; }
-.lx-char { opacity: 0; transition: opacity 90ms linear; }
-.lx-char[data-on] { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .lumen .lx-char { opacity: 1; transition: none; }
-}
-@media (max-width: 900px) {
-  .lumen .lx-char,
-  .lx-char {
-    opacity: 1 !important;
-    transition: none !important;
+  @media (width >= 45rem) {
+    padding-inline: 24px;
   }
 }
 
-/* ---- paper placard ---- */
-.lx-placard {
-  background: var(--lx-paper);
-  border: 1px solid var(--lx-hairline);
-  padding: 18px 22px;
-  max-width: 46ch;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--lx-ink-soft);
-}
-
-/* ---- the one action (top bar + hero + pricing) ---- */
-.lx-cta {
-  font-family: var(--lx-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #fff !important;
-  background: var(--lx-accent);
-  border-radius: 999px;
-  padding: 10px 18px !important;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 200ms ease;
-}
-.lx-cta:hover { background: color-mix(in srgb, var(--lx-accent) 84%, #16123f); }
-
-/* (the chamber index moved to the top bar — see ui/nav/nav.css) */
-
-/* ---- the brand coin — the mark ships on its own deep-navy ground, so
-   a circular crop turns it into a badge that sits on any surface ---- */
-.lx-brandmark {
-  display: block;
-  border-radius: 50%;
-  object-fit: cover;
-  flex: none;
-  user-select: none;
-}
-
-/* ---- first breath — the overture opens inside the Core's own light:
-   the identical cool-paper + indigo-spotlight treatment the Intelligence
-   Engine passage wears (see .lx-spotlight), so the loading screen and the
-   journey's emphasis moments read as one system ---- */
-.lx-breath {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background:
-    radial-gradient(
-      ellipse 92vw 72vh at 50% 44%,
-      rgba(99, 102, 241, 0.16),
-      rgba(99, 102, 241, 0.05) 46%,
-      transparent 74%
-    ),
-    #eeecfa;
-  display: grid;
-  place-items: center;
-}
-.lx-breath-lockup {
-  display: grid;
-  justify-items: center;
-  gap: 28px;
-}
-/* the coin, ringed: an indigo hairline and a soft bloom on light ground */
-.lx-breath-mark {
-  border-radius: 50%;
-  padding: 6px;
-  background: color-mix(in srgb, #6366f1 8%, transparent);
-  box-shadow:
-    0 0 0 1px rgba(99, 102, 241, 0.3),
-    0 18px 50px rgba(55, 48, 163, 0.18),
-    0 0 64px rgba(99, 102, 241, 0.28);
-}
-.lx-breath-mark .lx-brandmark {
-  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.16);
-}
-.lx-breath-word {
-  font-family: var(--lx-serif);
-  font-weight: 600;
-  font-size: clamp(20px, 2.7vw, 30px);
-  letter-spacing: 0.28em;
-  color: var(--lx-graphite);
-}
-
-/* ---- Currency Switcher ---- */
-.lx-currency-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--lx-card-hi) 65%, var(--lx-bg));
-  border: 1px solid var(--lx-hairline);
-  backdrop-filter: blur(8px);
-  margin-bottom: clamp(14px, 2vh, 24px);
-}
-
-.lx-currency-label {
-  font-family: var(--lx-mono);
-  font-size: 11px;
-  color: var(--lx-ink-faint);
-  margin-left: 6px;
-  margin-right: 4px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.lx-currency-btn {
-  font-family: var(--lx-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--lx-ink-soft);
-  cursor: pointer;
-  transition: all 180ms ease;
-}
-
-.lx-currency-btn:hover {
-  color: var(--lx-ink);
-  background: color-mix(in srgb, var(--lx-ink) 6%, transparent);
-}
-
-.lx-currency-btn-active {
-  background: var(--lx-card-hi);
-  color: var(--lx-accent);
-  border-color: color-mix(in srgb, var(--lx-accent) 30%, transparent);
-  font-weight: 600;
-  box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--lx-ink) 12%, transparent);
-}
-
-/* ---- colophon (upgraded executive footer) ---- */
-.lx-colophon {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--lx-hairline);
-  background: color-mix(in srgb, var(--lx-bg) 96%, transparent);
-  padding: clamp(48px, 6vw, 72px) clamp(24px, 8vw, 120px) 100px;
-}
-
-.lx-colophon-grid {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
-}
-
-.lx-colophon-col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  text-align: left;
-}
-
-.lx-colophon-col-brand {
-  max-width: 380px;
-}
-
-.lx-colophon-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.lx-colophon-word {
-  font-family: var(--lx-serif);
-  font-weight: 600;
+@utility eyebrow {
+  font-family: var(--font-sans);
   font-size: 13px;
-  letter-spacing: 0.18em;
-  color: var(--lx-ink);
-}
-
-.lx-colophon-desc {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--lx-ink-soft);
-  margin: 0;
-}
-
-.lx-colophon-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.lx-colophon-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--lx-mono);
-  font-size: 10.5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--lx-hairline);
-  background: color-mix(in srgb, var(--lx-card-hi) 50%, var(--lx-bg));
-  color: var(--lx-ink-soft);
-}
-
-.lx-colophon-badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-}
-
-.lx-colophon-heading {
-  font-family: var(--lx-grotesk);
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lx-ink);
-  margin: 0;
+  letter-spacing: -0.01em;
 }
 
-.lx-colophon-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.lx-colophon-link {
-  font-size: 13px;
-  color: var(--lx-ink-soft);
-  text-decoration: none;
-  transition: color 180ms ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.lx-colophon-link:hover {
-  color: var(--lx-accent);
-}
-
-.lx-colophon-link-muted {
-  font-size: 12px;
-  font-family: var(--lx-mono);
-  color: var(--lx-ink-faint);
-}
-
-.lx-colophon-guarantee-card {
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid var(--lx-hairline);
-  background: color-mix(in srgb, var(--lx-card-hi) 60%, var(--lx-bg));
-}
-
-.lx-colophon-guarantee-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.lx-colophon-guarantee-icon {
-  font-size: 16px;
-}
-
-.lx-colophon-guarantee-title {
-  font-family: var(--lx-grotesk);
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--lx-ink);
-}
-
-.lx-colophon-guarantee-text {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--lx-ink-soft);
-  margin: 0;
-}
-
-.lx-colophon-bottom {
-  margin-top: clamp(36px, 5vw, 56px);
-  padding-top: 24px;
-  border-top: 1px solid var(--lx-hairline);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-
-.lx-colophon-bottom-copy {
-  font-size: 11px;
-  color: var(--lx-ink-faint);
-}
-
-.lx-colophon-bottom-disclaimer {
-  font-size: 10.5px;
-  color: var(--lx-ink-faint);
-  max-width: 620px;
-  text-align: right;
-}
-
-@media (max-width: 960px) {
-  .lx-colophon-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-  }
-  .lx-colophon-bottom-disclaimer {
-    text-align: left;
-  }
-}
-
-@media (max-width: 580px) {
-  .lx-colophon-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .lx-colophon-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-.lx-lastmote { position: relative; height: 8px; margin-top: 26px; overflow: hidden; }
-.lx-lastmote i {
-  position: absolute;
-  top: 2px;
-  left: -2%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--lx-accent);
-  animation: lx-driftby 26s linear infinite;
-}
-@keyframes lx-driftby { from { left: -2%; } to { left: 102%; } }
-
-/* ---- debug hud (?hud=1 only) ---- */
-.lx-hud {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 80;
-  font-family: var(--lx-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--lx-ink-soft);
-  background: color-mix(in srgb, var(--lx-bg) 80%, transparent);
-  border: 1px solid var(--lx-hairline);
-  padding: 8px 10px;
-  pointer-events: none;
-  white-space: pre;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lx-lastmote i { animation: none; left: 40%; }
-}
-
-/* ---- LUMEN content primitives ---- */
-body:has(.lumen) { background-color: #fafaf8; }
-
-.lx-lede {
-  font-family: var(--lx-grotesk);
-  font-size: clamp(15px, 1.5vw, 18px);
-  line-height: 1.6;
-  color: var(--lx-ink-soft);
-  max-width: 52ch;
-  margin: 0;
-  text-shadow: 0 0 16px var(--lx-bg);
-}
-.lx-lede.mx-auto {
-  margin-inline: auto;
-}
-.lx-eyebrow-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.lx-badge {
-  display: inline-block;
-  border: 1px solid var(--lx-hairline);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-family: var(--lx-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--lx-accent);
-  background: color-mix(in srgb, var(--lx-accent) 7%, transparent);
-}
-@media (max-width: 640px) {
-  .lx-badge {
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
-    padding: 5px 12px;
-  }
-}
-
-.lx-cta-major {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--lx-accent);
-  color: #fff;
-  text-decoration: none;
-  border-radius: 999px;
-  padding: 16px 30px;
-  font-family: var(--lx-grotesk);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  transition:
-    background-color 220ms ease,
-    box-shadow 220ms ease,
-    transform 220ms ease;
-}
-.lx-cta-major:hover {
-  background: color-mix(in srgb, var(--lx-accent) 84%, #16123f);
-  box-shadow: 0 16px 40px color-mix(in srgb, var(--lx-accent) 26%, transparent);
-  transform: translateY(-1px);
-}
-.lx-cta-ghost {
-  font-family: var(--lx-grotesk);
-  font-size: 15px;
-  color: var(--lx-ink-soft);
-  text-decoration: none;
-}
-.lx-cta-ghost:hover { color: var(--lx-accent); }
-
-/* data rows (paradox cards, brief rows) — near-opaque solid, no blur:
-   the content plane reads clearly over the world, and no costly
-   backdrop-filter compositing during scroll */
-.lx-card {
-  border: 1px solid var(--lx-hairline);
-  background: color-mix(in srgb, var(--lx-bg) 92%, transparent);
-  padding: 22px 24px;
-  min-width: min(300px, 80vw);
-}
-.lx-card-title { font-family: var(--lx-serif); font-weight: 600; font-size: 21px; letter-spacing: -0.02em; margin: 10px 0 14px; }
-.lx-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--lx-hairline);
-  font-family: var(--lx-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-}
-.lx-row:last-of-type { border-bottom: none; }
-.lx-row dt { color: var(--lx-ink-faint); }
-.lx-row dd { color: var(--lx-ink); margin: 0; font-variant-numeric: tabular-nums; }
-.lx-verdict { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
-.lx-verdict i { width: 2px; height: 14px; background: var(--lx-accent); display: inline-block; }
-.lx-verdict.gold i { background: var(--lx-gold); }
-.lx-verdict span {
-  font-family: var(--lx-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--lx-ink-soft);
-}
-/* the quiet caption beneath each range figure — what the number means */
-.lx-bignote {
-  max-width: 36ch;
-  margin: 8px 0 0 auto;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--lx-ink-soft);
-}
-/* the range figures: a right-aligned rail on wide screens; the
-   small-screens block reflows it into an open left-aligned ledger */
-.lx-metrics {
-  display: grid;
-  gap: 34px;
-  justify-items: end;
-  text-align: right;
-}
-.lx-metric .lx-mono { display: block; margin-top: 6px; }
-
-/* checklist (what you get) */
-.lx-checks { list-style: none; margin: 0; padding: 0; max-width: 52ch; }
-.lx-checks li {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--lx-hairline);
-  font-size: 15px;
-  color: var(--lx-ink-soft);
-}
-.lx-checks li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--lx-accent);
-  flex-shrink: 0;
-  transform: translateY(-2px);
-}
-
-/* audience tags */
-.lx-tags { display: flex; flex-wrap: wrap; gap: 10px; }
-.lx-tag {
-  border: 1px solid var(--lx-hairline);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-family: var(--lx-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lx-ink-soft);
-  background: color-mix(in srgb, var(--lx-bg) 40%, transparent);
-}
-
-/* ---- pricing plates — the offer as a quiet gallery of four ----
-   Consistent anatomy top→bottom: name / price+period / desc / hairline /
-   features / CTA. The recommended plate is genuinely elevated (lift, wash,
-   accent) without ever shouting. All colours are graded tokens. */
-.lx-plates {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 22px);
-  align-items: stretch;
-  width: min(1180px, 100%);
-  margin-top: clamp(6px, 1.6vh, 18px);
-}
-.lx-plate {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  padding: clamp(22px, 2.2vw, 28px) clamp(20px, 1.9vw, 26px) clamp(20px, 2vw, 24px);
-  border: 1px solid var(--lx-hairline);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--lx-bg) 94%, transparent);
-  transition:
-    border-color 320ms ease,
-    box-shadow 320ms ease,
-    background-color 320ms ease;
-}
-.lx-plate:hover {
-  border-color: color-mix(in srgb, var(--lx-accent) 42%, var(--lx-hairline));
-  box-shadow: 0 30px 60px -44px color-mix(in srgb, var(--lx-ink) 42%, transparent);
-}
-.lx-plate[data-featured="true"] {
-  border-color: color-mix(in srgb, var(--lx-accent) 55%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--lx-accent) 5%, transparent), transparent 46%),
-    color-mix(in srgb, var(--lx-bg) 96%, transparent);
-  box-shadow: 0 34px 68px -48px color-mix(in srgb, var(--lx-indigo-deep) 55%, transparent);
-}
-.lx-plate[data-featured="true"]:hover {
-  border-color: color-mix(in srgb, var(--lx-accent) 75%, transparent);
-  box-shadow: 0 38px 72px -46px color-mix(in srgb, var(--lx-indigo-deep) 62%, transparent);
-}
-.lx-plate-name {
-  font-family: var(--lx-grotesk);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lx-ink-soft);
-}
-.lx-plate[data-featured="true"] .lx-plate-name { color: var(--lx-accent); }
-.lx-plate-pricerow {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-}
-.lx-plate-price {
-  font-family: var(--lx-serif);
-  font-weight: 600;
-  font-size: clamp(34px, 2.9vw, 42px);
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--lx-ink);
-  line-height: 1.05;
-  display: inline-block;
-  margin-top: 16px;
-}
-.lx-plate[data-featured="true"] .lx-plate-price { color: var(--lx-accent); }
-.lx-plate-period {
-  font-family: var(--lx-grotesk);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--lx-ink-soft);
-  white-space: nowrap;
-}
-.lx-plate-desc {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--lx-ink-soft);
-  margin: 12px 0 0;
-}
-.lx-plate-rule {
-  display: block;
-  height: 1px;
-  background: var(--lx-hairline);
-  margin-top: 18px;
-}
-.lx-plate-features-heading {
-  display: block;
-  font-family: var(--lx-grotesk);
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--lx-ink);
-  margin-top: 16px;
-  margin-bottom: 2px;
-}
-.lx-plate-features { list-style: none; margin: 6px 0 0; padding: 0; }
-.lx-plate-features li {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--lx-ink-soft);
-  padding: 8px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--lx-hairline) 55%, transparent);
-}
-.lx-plate-features li:last-child { border-bottom: none; }
-.lx-plate-features li::before {
-  content: "✓";
-  font-size: 11px;
+@utility title {
+  font-family: var(--font-display);
   font-weight: 700;
-  color: var(--lx-accent);
-  flex-shrink: 0;
-  transform: none;
-}
-.lx-plate-cta { margin-top: auto; padding-top: 20px; }
-.lx-plate-cta a {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: 42px;
-  border-radius: 10px;
-  font-size: 13.5px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  border: 1px solid var(--lx-hairline);
-  color: var(--lx-ink);
-  background: transparent;
-  transition:
-    border-color 260ms ease,
-    background-color 260ms ease,
-    color 260ms ease;
-}
-.lx-plate-cta a:hover {
-  border-color: var(--lx-accent);
-  color: var(--lx-accent);
-  background: color-mix(in srgb, var(--lx-accent) 6%, transparent);
-}
-.lx-plate[data-featured="true"] .lx-plate-cta a {
-  background: var(--lx-accent);
-  border-color: var(--lx-accent);
-  color: #fff;
-}
-.lx-plate[data-featured="true"] .lx-plate-cta a:hover {
-  background: color-mix(in srgb, var(--lx-accent) 85%, var(--lx-ink));
-  border-color: color-mix(in srgb, var(--lx-accent) 85%, var(--lx-ink));
-  color: #fff;
-}
-.lx-plate-flag {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  font-family: var(--lx-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--lx-accent);
-  background: color-mix(in srgb, var(--lx-accent) 9%, transparent);
-  border: 1px solid color-mix(in srgb, var(--lx-accent) 32%, transparent);
-  border-radius: 999px;
-  padding: 4px 10px;
-}
-.lx-billing {
-  font-size: 12px;
-  color: var(--lx-ink-faint);
-  max-width: 66ch;
-  line-height: 1.65;
-  margin: 0;
-}
-/* desktop rhythm: descriptions reserve equal height so hairlines align */
-@media (min-width: 1101px) {
-  .lx-plate-desc { min-height: 4.8em; }
-}
-@media (max-width: 1100px) {
-  .lx-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .lx-plates { grid-template-columns: 1fr; }
+  letter-spacing: -0.032em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-/* numerals wall (the range) */
-.lx-bignum { font-family: var(--lx-serif); font-weight: 700; font-size: clamp(52px, 8.5vw, 122px); letter-spacing: -0.035em; line-height: 1; color: var(--lx-ink); font-variant-numeric: tabular-nums; }
+/* A line that slides up from behind an edge. The padding keeps descenders. */
+@utility line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em 0.17em;
+  margin-block: -0.08em -0.17em;
+}
 
-/* the paradox theatre: two products face each other across "vs";
-   narrow screens stage them one above the other instead */
-.lx-versus {
+.headline,
+.sentence {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: clamp(20px, 5vw, 80px);
-  align-items: center;
-}
-.lx-versus-mark {
-  font: 500 24px var(--lx-serif);
-  color: var(--lx-ink-faint);
-}
-@media (max-width: 760px) {
-  .lx-versus { grid-template-columns: 1fr; gap: 16px; }
-  .lx-versus-mark { justify-self: center; }
 }
 
-/* ---- LUMEN small screens: reframed, never hidden ---- */
-@media (max-width: 640px) {
-  .lx-cta { padding: 9px 14px !important; font-size: 10px; }
-  /* cursor-presence microlabels have no cursor to answer on touch */
-  .lx-threshold-labels { display: none; }
-  /* connected storytelling: sections sit at natural height with tight,
-     even breathing room — no forced viewport-tall gaps between beats */
-  .lumen-stage {
-    min-height: 0 !important;
-    padding-inline: clamp(20px, 5.5vw, 32px);
-    padding-block: 56px 48px;
+@media (width < 45rem) {
+  .headline,
+  .sentence {
+    display: block;
   }
-  /* the fixed bar floats above the page — the hero begins beneath it,
-     with clear air under the pill */
-  #chamber-threshold .lumen-stage {
-    min-height: 0 !important;
-    padding-top: calc(env(safe-area-inset-top, 0px) + 96px);
-    padding-bottom: 36px;
+
+  .headline .line-mask,
+  .headline .line-mask > * {
+    display: inline;
+    overflow: visible;
   }
-  #chamber-listening .lumen-stage,
-  #chamber-composition .lumen-stage,
-  #chamber-range .lumen-stage {
-    min-height: 0 !important;
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-  .lx-wall { font-size: clamp(30px, 9vw, 44px); }
-  .lx-bignum { font-size: clamp(48px, 16vw, 80px); }
-  .lx-card { min-width: 0; width: 100%; }
-  /* the range figures open up: left-aligned ledger rows, a hairline
-     above each, clear air between number, label and caption */
-  .lx-metrics {
-    justify-items: stretch;
-    text-align: left;
-    gap: 36px;
-    margin-top: 36px;
-  }
-  .lx-metric {
-    border-top: 1px solid var(--lx-hairline);
-    padding-top: 28px;
-  }
-  .lx-metric .lx-mono { margin-top: 8px; }
-  .lx-metric .lx-bignote { margin: 10px 0 0; max-width: 32ch; }
-  /* brief.omnitarget: values hold the card's right edge even when the
-     longer lines (hooks, budgets) wrap */
-  .lx-row { gap: 14px; }
-  .lx-row dd { flex: 1; text-align: right; overflow-wrap: anywhere; }
 }
 
-/* ---- ultra-wide: the composition caps and centers; gutters widen ---- */
-@media (min-width: 1800px) {
-  .lumen-stage { padding-inline: clamp(84px, 6vw, 160px); }
-  .lx-bleed,
-  .lx-split { max-width: 1720px; margin-inline: auto; }
+/* ============================================================
+   Hero spotlight wash (one slow settle on load, respects reduced motion)
+   ============================================================ */
+.hero-spotlight {
+  background: radial-gradient(
+    ellipse 62% 78% at 50% 0%,
+    rgb(255 106 0 / 0.24) 0%,
+    rgb(255 106 0 / 0.1) 46%,
+    rgb(255 106 0 / 0) 78%
+  );
+  animation: spotlight-settle 1.1s var(--ease-enter) both;
+}
+
+@keyframes spotlight-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   FAQ Accordion
+   ============================================================ */
+.faq-content[data-state="open"] {
+  animation: faq-open 0.25s var(--ease-enter);
+}
+
+.faq-content[data-state="closed"] {
+  animation: faq-close 0.18s ease-out;
+}
+
+@keyframes faq-open {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes faq-close {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Mobile menu
+   ============================================================ */
+.menu-sheet[data-state="open"] {
+  animation: menu-in 0.26s var(--ease-enter);
+}
+
+.menu-sheet[data-state="closed"] {
+  animation: menu-out 0.15s ease both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Page-to-page transition
+   ============================================================ */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.14s ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.28s var(--ease-enter) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-spotlight,
+  .menu-sheet[data-state],
+  .faq-content[data-state],
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Privacy policy and terms
+   ============================================================ */
+.legal {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgb(8 10 18 / 0.82);
+  overflow-wrap: break-word;
+}
+
+.legal section + section {
+  margin-top: 40px;
+}
+
+.legal h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.legal h2 + p,
+.legal :is(p, ul) + :is(p, ul) {
+  margin-top: 14px;
+}
+
+.legal ul {
+  display: grid;
+  gap: 12px;
+}
+
+.legal li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.legal li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+
+.legal strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.legal a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* An underline that draws from the left on hover. */
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s var(--ease-enter);
+
+  @media (hover: hover) {
+    &:hover {
+      background-size: 100% 1px;
+    }
+  }
 }

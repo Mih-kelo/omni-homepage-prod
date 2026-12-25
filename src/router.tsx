@@ -9,6 +9,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Hash links on the same page scroll. Only a new page gets the cross-fade.
+    defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? ["page"] : false) },
     defaultPreloadStaleTime: 0,
   });
 

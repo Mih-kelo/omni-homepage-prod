@@ -1,47 +1,50 @@
-const tags = [
-  "Shopify-native",
-  "DTC founders & operators",
-  "Performance marketers",
-  "Product & drop launches",
-  "Bootstrap to scaling",
-];
+import { motion } from "framer-motion";
+import { WHO } from "./content";
+import { EASE_ENTER, ONCE } from "./easing";
+import { Reveal } from "./motion";
 
+/** High-contrast orange brand band defining ideal Shopify store fit. */
 export function WhoItsFor() {
   return (
-    <section className="bg-[var(--paper)] text-[#08080f]">
-      <div className="mx-auto max-w-[980px] px-6 py-28 text-center lg:py-36">
-        <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-black/40">
-          Who it's for
+    <section
+      id="who-its-for"
+      aria-labelledby="who-title"
+      className="bg-orange py-12 text-ink md:py-16 lg:py-20"
+    >
+      <div className="shell grid items-center gap-x-14 gap-y-6 lg:grid-cols-[480px_1fr]">
+        <Reveal>
+          <h2
+            id="who-title"
+            className="title text-[clamp(28px,3.5vw,48px)] leading-[1.04] text-ink"
+          >
+            {WHO.title}
+          </h2>
+        </Reveal>
+        <div>
+          <Reveal delay={0.08}>
+            <p className="max-w-[640px] text-[16px] leading-[1.55] text-pretty text-ink lg:text-[17.5px]">
+              {WHO.body}
+            </p>
+          </Reveal>
+          <motion.ul
+            className="mt-5 flex flex-wrap gap-2"
+            initial="hidden"
+            whileInView="shown"
+            viewport={ONCE}
+            transition={{ staggerChildren: 0.05, delayChildren: 0.12 }}
+          >
+            {WHO.tags.map((tag) => (
+              <motion.li
+                key={tag}
+                className="rounded-full bg-white px-4 py-2 text-[14px] leading-[1.3] font-semibold text-ink"
+                variants={{ hidden: { opacity: 0, scale: 0.92 }, shown: { opacity: 1, scale: 1 } }}
+                transition={{ duration: 0.35, ease: EASE_ENTER }}
+              >
+                {tag}
+              </motion.li>
+            ))}
+          </motion.ul>
         </div>
-        <h2
-          className="font-serif font-black"
-          style={{
-            fontSize: "clamp(32px, 4vw, 52px)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.015em",
-          }}
-        >
-          Built for modern Shopify brands
-          <br />
-          and <span className="text-[var(--primary)]">growth teams.</span>
-        </h2>
-
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-3">
-          {tags.map((t, i) => (
-            <span key={t} className="flex items-center gap-3">
-              <span className="rounded-full border border-black/15 bg-white/40 px-4 py-2 font-mono text-[12px] uppercase tracking-wider text-black/75">
-                {t}
-              </span>
-              {i < tags.length - 1 && <span className="text-black/25">·</span>}
-            </span>
-          ))}
-        </div>
-
-        <p className="mx-auto mt-14 max-w-[620px] text-[15px] leading-[1.6] text-black/60">
-          For founders and media buyers who are tired of guessing what will convert on Meta.
-          Whether you launch ads in-house or collaborate with an agency partner, Omni Target turns
-          raw store data into an agency-grade ad blueprint before you commit budget.
-        </p>
       </div>
     </section>
   );

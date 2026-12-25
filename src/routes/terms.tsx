@@ -1,119 +1,206 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Colophon } from "../experience/ui/chrome/Colophon";
-import { Logo } from "../components/landing/Logo";
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPage, type LegalSection } from "@/components/landing/LegalPage";
+import { pageHead } from "@/lib/seo";
+
+// TODO(Michael): Confirm how existing legacy credit buyers are honoured after moving to monthly plans.
+const SECTIONS: readonly LegalSection[] = [
+  {
+    title: "1. Acceptance of Terms",
+    body: (
+      <>
+        <p>
+          By accessing or using the Omni Target platform (accessible at app.omnitarget.co) and our
+          website, you agree to be bound by these Terms of Service with Omni Target LTD. If you do
+          not agree to these terms, do not access the website or use our services.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "2. Description of Service",
+    body: (
+      <>
+        <p>
+          Omni Target is a pre-spend analysis tool for Shopify stores operated by Omni Target LTD.
+          By connecting your Shopify store, Omni Target reads your order history, product catalog,
+          stock, and return records to generate Meta campaign briefs. Each brief recommends the
+          product to advertise first, checks stock, margin, and return risks, and provides ad copy,
+          three angles to test, targeting guidance, and a starting daily budget. When you connect
+          your Meta ad account, Omni Target pushes the campaign to your Meta Ads Manager as a draft.
+          Draft only. You launch. Nothing spends until you turn it on. Omni Target never activates
+          campaigns or spends ad budget on your behalf. All ad creative, activation, budget
+          decisions, and results remain your sole responsibility.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "3. Account Registration",
+    body: (
+      <>
+        <p>
+          To use our platform, you must connect your Shopify store and register an account. You
+          agree to provide accurate, current, and complete information and keep it updated. You are
+          responsible for keeping your credentials safe and for all activity under your account.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "4. Use of AI Features and Content",
+    body: (
+      <>
+        <p>
+          Our platform uses artificial intelligence to help draft ad copy, creative angles, and
+          budget suggestions. While we aim for useful recommendations, AI output can be incomplete
+          or unsuitable for your store. Omni Target LTD does not guarantee the accuracy of any
+          product pick, copy line, or budget calculation, and makes no promise regarding ad
+          performance or sales outcomes. You are responsible for reviewing every draft before
+          turning on any campaign.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "5. User Data and Intellectual Property",
+    body: (
+      <>
+        <p>
+          You keep all rights to your store data and assets. By using our service, you grant Omni
+          Target LTD a worldwide, non-exclusive license to host and process this data to provide the
+          service to you, and to use aggregated and anonymized metrics to improve our models and
+          product. We never sell your identifiable data to third parties. Omni Target LTD retains
+          all intellectual property rights to the platform, software, and underlying models.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "6. Fees, Free Trial, and Monthly Billing",
+    body: (
+      <>
+        <p>
+          Omni Target offers monthly subscription plans (Launch at $18/month for 5 briefs, Growth at
+          $39/month for 15 briefs, and Scale at $79/month for 40 briefs), each starting with a 7 day
+          free trial that includes 1 brief and 1 draft push. Full monthly brief limits start after
+          the trial converts. Cancel before day 7 and you pay nothing. Subscriptions are billed
+          monthly in USD ($) through Shopify Billing on your Shopify invoice, plus any applicable
+          taxes calculated and collected by Shopify. You can cancel anytime in Shopify and keep
+          access until the end of the paid month. Unused briefs do not roll over and reset each
+          month. Ad spend is not included; you pay Meta directly for ads. Drafts already pushed stay
+          in your Meta Ads Manager if you cancel. Except where required by law, paid monthly fees
+          are non-refundable.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "7. Limitation of Liability",
+    body: (
+      <>
+        <p>
+          To the maximum extent permitted by law, in no event shall Omni Target LTD, its directors,
+          employees, or partners be liable for any indirect, incidental, special, consequential, or
+          punitive damages, including loss of profits, data, use, goodwill, or other intangible
+          losses, resulting from your use of the service or any brief output. Omni Target LTD&apos;s
+          total aggregate liability arising out of or relating to these Terms or the service shall
+          not exceed the amount you paid to Omni Target LTD in the twelve (12) months preceding the
+          claim.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "8. Disclaimer of Warranties",
+    body: (
+      <>
+        <p>
+          The service is provided &quot;as is&quot; and &quot;as available,&quot; without warranties
+          of any kind, whether express or implied, including implied warranties of merchantability,
+          fitness for a particular purpose, and non-infringement. We do not warrant that the service
+          will be uninterrupted, error-free, or that any Campaign Brief will achieve a specific
+          result.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "9. Indemnification",
+    body: (
+      <>
+        <p>
+          You agree to indemnify and hold harmless Omni Target LTD, its directors, employees, and
+          partners from any claims, damages, losses, or expenses (including reasonable legal fees)
+          arising out of your use of the service, your violation of these Terms, or your violation
+          of third-party rights or advertising platform policies.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "10. Modifications to the Service",
+    body: (
+      <>
+        <p>
+          We may modify or discontinue parts of the service from time to time, and for paying
+          customers we will provide reasonable notice of any change that materially reduces core
+          functionality. We are not liable to you or any third party for any modification, price
+          change, suspension, or discontinuance, except as required by law.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "11. Term and Termination",
+    body: (
+      <>
+        <p>
+          These Terms remain in effect until terminated by either party. We may suspend or terminate
+          your account for breach of these Terms. Upon termination, your right to use the service
+          ends immediately; Sections 5 (as to already-processed aggregated data), 7, 8, 9, and 12
+          survive termination. You may uninstall the App or request deletion of your data upon
+          termination, subject to applicable law.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "12. Governing Law",
+    body: (
+      <>
+        <p>
+          These Terms are governed by and construed in accordance with the laws of the jurisdiction
+          in which Omni Target LTD is registered, without regard to conflict-of-law principles.
+          Disputes arising out of or relating to these Terms shall be resolved in the competent
+          courts of that jurisdiction, except where mandatory local merchant or consumer protection
+          laws provide otherwise.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "13. Contact Information",
+    body: (
+      <>
+        <p>
+          Questions about these Terms of Service can be sent to Omni Target LTD at{" "}
+          <a href="mailto:hello@omnitarget.co">hello@omnitarget.co</a>.
+        </p>
+      </>
+    ),
+  },
+];
 
 export const Route = createFileRoute("/terms")({
+  head: () =>
+    pageHead({
+      title: "Terms of Service | Omni Target",
+      description: "The terms that apply when you use Omni Target and omnitarget.co.",
+      path: "/terms",
+    }),
   component: TermsPage,
 });
 
 function TermsPage() {
-  return (
-    <div className="lumen min-h-screen selection:bg-primary/30 selection:text-primary-foreground">
-      <header className="absolute left-0 right-0 top-0 z-50 px-4 py-6 sm:px-6 lg:px-12">
-        <Link to="/">
-          <Logo
-            size={28}
-            wordmarkClassName="font-serif text-xl font-bold tracking-tight text-[var(--lx-ink)]"
-          />
-        </Link>
-      </header>
-      <main className="relative mx-auto max-w-4xl px-4 py-32 sm:px-6 sm:py-40">
-        <div className="lx-spotlight" style={{ opacity: 0.65 }} />
-
-        <h1 className="mb-4 font-serif text-3xl text-[var(--lx-ink)] sm:text-5xl">Terms of Service</h1>
-        <p className="mb-12 font-mono text-sm text-[var(--lx-ink-faint)]">Last updated: May 26, 2026</p>
-
-        <div className="prose break-words prose-p:text-[var(--lx-ink-soft)] prose-headings:text-[var(--lx-ink)] prose-a:text-[var(--lx-accent)] max-w-none space-y-8 font-sans leading-relaxed">
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">1. Acceptance of Terms</h2>
-            <p>
-              By accessing or using the Omni Target platform (accessible at app.omnitarget.co) and our website, you agree to be bound by these Terms of Service. If you do not agree to all the terms and conditions, then you may not access the website or use any of our services.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">2. Description of Service</h2>
-            <p>
-              Omni Target is an AI-powered pre-spend intelligence platform for e-commerce brands. By connecting your Shopify store, Omni Target analyzes store and order data to generate Campaign Briefs &mdash; including gateway product identification, audience targeting recommendations (interests and behaviors), and ad budget guidance for paid social advertising. Omni Target does not deploy, or execute advertising campaigns on any third-party platform (including Meta, Google, or others). All ad deployment, and performance outcomes remain solely the responsibility of the user.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">3. Account Registration</h2>
-            <p>
-              To use our platform, you must register for an account. You agree to provide accurate, current, and complete information during the registration process and to update such information to keep it accurate. You are responsible for safeguarding your password and for all activities that occur under your account.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">4. Use of AI Features and Content</h2>
-            <p>
-              Our platform utilizes artificial intelligence to generate Campaign Briefs, including targeting recommendations and budget guidance. While we strive for accuracy, you acknowledge that AI-generated output may be incomplete, inaccurate, or unsuitable for your specific use case. Omni Target does not guarantee the accuracy of any targeting recommendation, budget calculation, or gateway product classification, and makes no representation as to the advertising performance or business outcomes resulting from their use. You are solely responsible for reviewing, validating, and deciding whether to act on any Campaign Brief output before using it to build or launch advertising campaigns.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">5. User Data and Intellectual Property</h2>
-            <p>
-              You retain all rights to the data, business assets, and parameters you upload to Omni Target. By using our service, you grant us a worldwide, non-exclusive license to use, host, and process this data for the purpose of providing the service to you, and to use such data in aggregated and/or de-identified form to develop, train, and improve our models and services across our customer base. We will not sell your identifiable data to third parties. Omni Target retains all intellectual property rights to the platform, software, and underlying AI models.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">6. Fees and Payments</h2>
-            <p>
-              Access to certain features of Omni Target requires payment. By choosing a paid plan, you agree to pay all applicable fees in accordance with the pricing and billing terms presented to you at the time of purchase. Subscriptions automatically renew for successive periods equal to the initial term unless canceled at least 7 days prior to the renewal date. You may cancel at any time. Except where required by law, fees are non-refundable.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">7. Limitation of Liability</h2>
-            <p>
-              To the maximum extent permitted by law, in no event shall Omni Target, its directors, employees, or partners be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of profits, data, use, goodwill, or other intangible losses, resulting from your use of the service or any AI-generated content. Omni Target&apos;s total aggregate liability arising out of or relating to these Terms or the service shall not exceed the amount you paid to Omni Target in the twelve (12) months preceding the claim.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">8. Disclaimer of Warranties</h2>
-            <p>
-              The service is provided &quot;as is&quot; and &quot;as available,&quot; without warranties of any kind, whether express or implied, including without limitation implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the service will be uninterrupted, error-free, or that any Campaign Brief output will achieve any particular result.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">9. Indemnification</h2>
-            <p>
-              You agree to indemnify and hold harmless Omni Target, its directors, employees, and partners from any claims, damages, losses, or expenses (including reasonable legal fees) arising out of your use of the service, your violation of these Terms, or your violation of any third-party rights or platform policies (including advertising platform terms).
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">10. Modifications to the Service</h2>
-            <p>
-              We reserve the right to modify or discontinue, temporarily or permanently, the service (or any part thereof) with or without notice, provided that for paid subscribers we will provide reasonable notice of any modification that materially reduces core functionality. We shall not be liable to you or to any third party for any modification, price change, suspension, or discontinuance of the service, except as required by law.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">11. Term and Termination</h2>
-            <p>
-              These Terms remain in effect until terminated by either party. We may suspend or terminate your account for breach of these Terms. Upon termination, your right to use the service ceases immediately; Sections 5 (as to already-processed aggregated data), 7, 8, 9, and 12 survive termination. You may request deletion of your data upon termination, subject to our data retention obligations under applicable law.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold text-[var(--lx-ink)]">13. Contact Information</h2>
-            <p>
-              Questions about the Terms of Service should be sent to us at{" "}
-              <a href="mailto:hello@omnitarget.co" className="underline hover:text-[var(--lx-accent)]">
-                hello@omnitarget.co
-              </a>
-              .
-            </p>
-          </section>
-        </div>
-      </main>
-      <Colophon />
-    </div>
-  );
+  return <LegalPage title="Terms of Service" updated="December 25, 2026" sections={SECTIONS} />;
 }
