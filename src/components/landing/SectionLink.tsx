@@ -6,25 +6,40 @@ interface SectionLinkProps {
   /** Id of a section on `page`. */
   hash: string;
   page?: "/" | "/pricing";
+  /** Skip immediate scroll so a closing modal/menu can scroll once body lock releases. */
+  deferScroll?: boolean;
   children: ReactNode;
   className?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-/** Glides to a section of the page you are on, or jumps to it when coming from another. */
-export function SectionLink({ hash, page = "/", children, className, onClick }: SectionLinkProps) {
+/** Glides to a section of the page you are on without leaving a stale hash stuck in the URL. */
+export function SectionLink({
+  hash,
+  page = "/",
+  deferScroll = false,
+  children,
+  className,
+  onClick,
+}: SectionLinkProps) {
   const reduced = useReducedMotion();
   const here = useLocation({ select: (location) => location.pathname === page });
-  const arrived = useLocation({ select: (location) => here && location.hash === hash });
   const scroll = { behavior: here && !reduced ? "smooth" : "auto", block: "start" } as const;
 
   const handleClick: MouseEventHandler<HTMLAnchorElement> = (event) => {
-    onClick?.(event);
     const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-    if (!arrived || newTab) return;
-    // For a link to the current url the router would keep the scroll position as it is.
-    event.preventDefault();
-    document.getElementById(hash)?.scrollIntoView(scroll);
+    if (here && !newTab) {
+      event.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      onClick?.(event);
+      if (!deferScroll) {
+        document.getElementById(hash)?.scrollIntoView(scroll);
+      }
+      return;
+    }
+    onClick?.(event);
   };
 
   return (

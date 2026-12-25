@@ -1,8 +1,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useLocation } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronRight, Menu, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { HERO, NAV_LINKS, SHOPIFY_APP_URL } from "./content";
 import { EASE_ENTER } from "./easing";
 import { ScanCta } from "./ScanCta";
@@ -41,19 +41,20 @@ function useSectionInView(enabled: boolean): string | null {
 
 interface NavLinkProps {
   hash: string;
+  deferScroll?: boolean;
   children: ReactNode;
   className?: string;
   onClick?: () => void;
 }
 
 /** The pricing page has its own pricing and FAQ, so there these links stay on it. */
-function NavLink({ hash, ...props }: NavLinkProps) {
+function NavLink({ hash, deferScroll, ...props }: NavLinkProps) {
   const onPricingPage = useLocation({ select: (location) => location.pathname === "/pricing" });
   if (hash === "pricing" && onPricingPage) {
     return <Link to="/pricing" aria-current="page" {...props} />;
   }
   const page = onPricingPage && hash === "faq" ? "/pricing" : "/";
-  return <SectionLink hash={hash} page={page} {...props} />;
+  return <SectionLink hash={hash} page={page} deferScroll={deferScroll} {...props} />;
 }
 
 export function SiteNav() {
@@ -67,7 +68,16 @@ export function SiteNav() {
       className="site-header fixed inset-x-0 top-0 z-50 h-16 border-b border-ink/10 bg-white/98 backdrop-blur-md"
     >
       <div className="shell grid h-full grid-cols-[1fr_auto] items-center nav:grid-cols-[1fr_auto_1fr]">
-        <Link to="/" aria-label="Omni Target home" className="justify-self-start">
+        <Link
+          to="/"
+          aria-label="Omni Target home"
+          className="justify-self-start"
+          onClick={() => {
+            if (pathname === "/" && window.location.hash) {
+              window.history.replaceState(null, "", "/");
+            }
+          }}
+        >
           <Logo className="h-7 md:h-8" />
         </Link>
 
@@ -107,7 +117,59 @@ export function SiteNav() {
 
 function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const reduced = useReducedMotion();
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const pendingScrollRef = useRef<{ hash?: string; top?: boolean; nav?: boolean } | null>(null);
+
+  const handleSelectLink = (hash: string) => {
+    const onPricingPage = pathname === "/pricing";
+    const staysOnPricing = onPricingPage && (hash === "pricing" || hash === "faq");
+    const staysOnHome = pathname === "/";
+
+    if (staysOnPricing && hash === "pricing") {
+      pendingScrollRef.current = { top: true };
+    } else if (staysOnHome || staysOnPricing) {
+      pendingScrollRef.current = { hash };
+    } else {
+      pendingScrollRef.current = { nav: true };
+    }
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (open) return;
+    const pending = pendingScrollRef.current;
+    if (!pending) return;
+
+    const behavior: ScrollBehavior = reduced ? "auto" : "smooth";
+    const startedAt = performance.now();
+    let frameId = 0;
+
+    const runWhenUnlocked = () => {
+      const locked =
+        document.body.hasAttribute("data-scroll-locked") ||
+        getComputedStyle(document.body).overflow === "hidden";
+
+      if (locked && performance.now() - startedAt < 350) {
+        frameId = requestAnimationFrame(runWhenUnlocked);
+        return;
+      }
+
+      pendingScrollRef.current = null;
+      if (pending.top) {
+        window.scrollTo({ top: 0, behavior });
+      } else if (pending.hash) {
+        const el = document.getElementById(pending.hash);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top: Math.max(0, top), behavior });
+        }
+      }
+    };
+
+    frameId = requestAnimationFrame(runWhenUnlocked);
+    return () => cancelAnimationFrame(frameId);
+  }, [open, reduced]);
 
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 60rem)");
@@ -127,6 +189,11 @@ function MobileMenu() {
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            if (!pendingScrollRef.current) return;
+            // Prevent Radix from refocusing the header menu button at y=0, which snaps scroll back to top.
+            event.preventDefault();
+          }}
           className="menu-sheet fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white px-6 pb-8 text-ink outline-none"
         >
           <Dialog.Title className="sr-only">Menu</Dialog.Title>
@@ -145,7 +212,8 @@ function MobileMenu() {
               <NavLink
                 key={hash}
                 hash={hash}
-                onClick={close}
+                deferScroll
+                onClick={() => handleSelectLink(hash)}
                 className="flex items-center justify-between py-4 font-display text-[26px] leading-[1.2] font-bold tracking-[-0.025em] text-ink"
               >
                 {label}
