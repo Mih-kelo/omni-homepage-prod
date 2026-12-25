@@ -11,7 +11,7 @@ interface PlanCardProps {
   price: string;
 }
 
-/** Clean monthly subscription card with 7 day free trial CTA. */
+/** Clean monthly subscription card with 7-day free trial CTA. */
 export function PlanCard({ plan, index, price }: PlanCardProps) {
   const { name, audience, badge, features, cta, accent = false } = plan;
 
@@ -37,7 +37,7 @@ export function PlanCard({ plan, index, price }: PlanCardProps) {
         </div>
         <p
           className={cn(
-            "mt-1.5 text-[14px] leading-[1.4]",
+            "mt-1.5 text-[14px] leading-[1.4] md:min-h-[40px]",
             accent ? "text-white/82" : "text-ink/78",
           )}
         >
@@ -92,7 +92,7 @@ export function PlanCard({ plan, index, price }: PlanCardProps) {
           className={cn(
             "block rounded-full py-3.5 text-center text-[15px] leading-[1.3] font-semibold transition-colors duration-200 active:scale-[0.98]",
             accent
-              ? "bg-orange text-ink hover:bg-white hover:text-ink"
+              ? "bg-orange text-ink hover:bg-[#E05A00] hover:text-ink"
               : "border border-ink bg-white text-ink hover:bg-ink hover:text-white",
           )}
         >

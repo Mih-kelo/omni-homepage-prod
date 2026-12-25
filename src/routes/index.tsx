@@ -1,25 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AdPlan } from "@/components/landing/AdPlan";
-import { HERO } from "@/components/landing/content";
-import { Faq } from "@/components/landing/Faq";
 import { FinalCta } from "@/components/landing/FinalCta";
-import { Guardrails } from "@/components/landing/Guardrails";
 import { Hero } from "@/components/landing/hero/Hero";
-import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Paradox } from "@/components/landing/Paradox";
 import { Pricing } from "@/components/landing/Pricing";
 import { Statement } from "@/components/landing/Statement";
-import { Testimonial } from "@/components/landing/Testimonial";
-import { WhoItsFor } from "@/components/landing/WhoItsFor";
+import { WhatYouGet } from "@/components/landing/WhatYouGet";
 import { pageHead } from "@/lib/seo";
+
+const META_DESCRIPTION =
+  "Omni Target is a Shopify app that finds the product first-time buyers start with and pushes your Meta campaign to Ads Manager as a draft. 7-day free trial.";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: "Omni Target | Know What to Advertise Before You Spend on Meta",
-      description:
-        "Omni Target reads your Shopify order history to find the product first time buyers actually start with, then builds your Meta campaign and pushes it to Ads Manager as a draft.",
-      preview: HERO.body,
+      title: "Omni Target | Know what to advertise before you spend on Meta",
+      description: META_DESCRIPTION,
+      preview: META_DESCRIPTION,
       path: "/",
     }),
   component: Index,
@@ -31,13 +27,8 @@ function Index() {
       <Hero />
       <Statement />
       <Paradox />
-      <HowItWorks />
-      <AdPlan />
-      <Guardrails />
-      <Testimonial />
+      <WhatYouGet />
       <Pricing />
-      <WhoItsFor />
-      <Faq />
       <FinalCta />
     </>
   );

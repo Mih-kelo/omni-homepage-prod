@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { SAMPLE_LABEL, STEPS } from "./content";
+import { STEPS } from "./content";
 import { EASE_ENTER, ONCE } from "./easing";
 import { MetaLaunchCard } from "./MetaLaunchCard";
 import { Headline, Reveal } from "./motion";
@@ -138,9 +138,6 @@ function OrderScan() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 border-t border-white/14 pt-2.5 text-[11.5px] leading-[1.35] text-white/85">
-        {SAMPLE_LABEL}
-      </p>
     </div>
   );
 }

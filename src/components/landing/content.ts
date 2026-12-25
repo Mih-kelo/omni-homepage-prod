@@ -6,32 +6,24 @@ export const SHOPIFY_REVIEWS_URL = "https://apps.shopify.com/omni-target/reviews
 export const LOGIN_URL = "https://app.omnitarget.co/login";
 export const SUPPORT_EMAIL = "hello@omnitarget.co";
 
-export const SAMPLE_LABEL = "Made up store, to show the format. Not a customer result.";
 export const DRAFT_TRUTH_LINE = "Draft only. You launch. Nothing spends until you turn it on.";
 
-/** Section ids double as public deep links (/#pricing), so keep them stable. */
+/** Top navigation destinations. */
 export const NAV_LINKS = [
-  { label: "How it works", hash: "how-it-works" },
-  { label: "The brief", hash: "sample-brief" },
-  { label: "Pricing", hash: "pricing" },
-  { label: "FAQ", hash: "faq" },
+  { label: "How it works", to: "/how-it-works" as const },
+  { label: "Pricing", hash: "pricing" as const },
+  { label: "FAQ", hash: "faq" as const },
 ] as const;
 
 export const HERO = {
-  eligibilityPill: "For Shopify stores with 50+ orders",
+  eyebrow: "For Shopify merchants running Meta ads",
   titleLine1: "Know what to advertise",
-  titleLine2: "Before you spend on Meta.",
-  body: "Omni Target reads your Shopify order history to find the product first time buyers actually start with. Then it builds your Meta campaign and pushes it to Ads Manager as a draft.",
-  ctaPrimary: "Install Free on Shopify",
-  trustPrefix: "7 day free trial. Read only Shopify access. ",
-  trustReviewLink: "5 stars from our first App Store review",
-  howLink: "See how it works",
-  cardHeader: "Sample store",
-  winnerSubtitle: "Best first product to advertise.",
-  checks: ["Enough stock to run ads.", "Margin and returns look OK."],
-  privacyLine:
-    "Installs from the Shopify App Store in about a minute. Shopify access stays read only for orders, products, stock and returns. Meta access is used only to create draft campaigns in the ad account you connect. Draft only. You launch. Nothing spends until you turn it on.",
-  privacyLinkLabel: "What we read and keep",
+  titleLine2: "before you spend on Meta.",
+  body: "Omni Target finds the product your first-time buyers actually start with, then builds the Meta campaign and pushes it to Ads Manager as a draft. You add the creative and launch.",
+  ctaPrimary: "Start 7-day free trial",
+  note: "Draft only. Nothing spends until you launch it. Read-only on Shopify.",
+  productName: "Waterproof Daily Chain Necklace",
+  winnerSubtitle: "Best first product to advertise",
 } as const;
 
 export const STATEMENT = {
@@ -40,38 +32,59 @@ export const STATEMENT = {
 } as const;
 
 export const PARADOX = {
-  title: ["What repeat customers buy", "is not what new buyers start with."],
-  body: "Most Shopify stores boost their top selling product on Meta. When you split first orders from repeat orders, a different product usually brings in people who have never bought from you.",
+  title: ["Your bestseller is not always", "your best first ad."],
   bestseller: {
     label: "Your bestseller",
-    status: "Mostly repeat buyers",
-    verdictBadge: "Do not lead with this.",
     name: "Signature Signet Ring",
-    note: "Bought mostly by people who already know the brand",
-    primaryPct: 88,
-    secondaryPct: 12,
-    rows: [
-      ["Who buys it", "88% repeat buyers, 12% first time"],
-      ["First visit fit", "Harder sell for someone new"],
-      ["Our call", "Do not lead with this."],
-    ],
-    verdict: "Great for returning fans, weak for people who have never bought from you.",
+    primaryText: "Mostly repeat buyers",
+    secondaryText: "Few first-time buyers",
+    verdict: "Do not lead with this.",
   },
   gateway: {
-    label: "Best first product for new buyers",
+    label: "Best first product",
     status: "Our call",
-    verdictBadge: "Lead with this.",
     name: "Waterproof Daily Chain Necklace",
-    note: "Gateway product that brings new customers into the store",
-    primaryPct: 81,
-    secondaryPct: 34,
-    rows: [
-      ["Who buys it", "81% first time buyers"],
-      ["60 day repeat rate", "34% place a second order"],
-      ["Our call", "Lead with this."],
-    ],
-    verdict: "The product people who have never bought from you choose first.",
+    primaryText: "Mostly first-time buyers",
+    secondaryText: "Few repeat buyers",
+    verdict: "Lead with this.",
   },
+} as const;
+
+export const WHAT_YOU_GET = {
+  title: ["From your Shopify orders", "to a Meta ad draft"],
+  tiles: [
+    {
+      n: "01",
+      title: "Best first product",
+      line: "Finds the product first time buyers start with, not repeat fans.",
+    },
+    {
+      n: "02",
+      title: "Campaign brief with hooks and budget",
+      line: "Three ad angles, feed copy, audience, and a starting daily budget.",
+    },
+    {
+      n: "03",
+      title: "Stock, margin and return checks",
+      line: "Checks variant stock, unit margin, and return rates before you spend.",
+    },
+    {
+      n: "04",
+      title: "Push to Ads Manager as a draft",
+      line: "Creates a draft in Meta Ads Manager. You add creative and launch. Nothing spends automatically.",
+    },
+  ],
+  moreLink: "See how it works and view a sample brief",
+} as const;
+
+export const HOW_IT_WORKS_PAGE = {
+  meta: {
+    title: "How It Works | Omni Target",
+    description:
+      "See how Omni Target reads Shopify orders, checks stock, margin and returns, builds a Meta campaign brief, and pushes a draft to Ads Manager.",
+  },
+  title: ["How Omni Target works"],
+  body: "Your Shopify orders in, a Meta campaign draft out. You add creative and launch. Nothing spends automatically.",
 } as const;
 
 export const HOOKS = [
@@ -81,12 +94,12 @@ export const HOOKS = [
 ] as const;
 
 export const STEPS = {
-  title: ["How it works"],
+  title: ["Three steps from orders", "to a Meta draft"],
   subtitle: "Your orders in, a draft campaign out.",
   install: {
     n: "01",
     title: "We split first orders from repeat orders.",
-    body: "Install the app from the Shopify App Store in about a minute. Shopify access stays read only for your orders, products, stock, and returns without changing anything in your store.",
+    body: "Install the app from the Shopify App Store. Shopify access stays read only for your orders, products, stock, and returns without changing anything in your store.",
     pills: ["Orders", "Products", "Stock", "Returns"],
   },
   scan: {
@@ -103,7 +116,7 @@ export const STEPS = {
   launch: {
     n: "03",
     title: "We push the campaign to your Meta Ads Manager as a draft.",
-    body: "You add creative, check the budget, and launch. Draft only. You launch. Nothing spends until you turn it on.",
+    body: "You add creative, check the budget, and launch. Draft only. Nothing spends automatically.",
     cardHeader: "Draft pushed to Ads Manager",
     values: [
       { what: "Starting budget", text: "$28 / day" },
@@ -113,7 +126,7 @@ export const STEPS = {
 } as const;
 
 export const AD_PLAN = {
-  title: ["What is in the brief"],
+  title: ["What goes into your", "Meta ad draft"],
   body: "Each brief names the product to lead with, a starting budget, and the checks behind it.",
   gateway: {
     label: "Product to lead with",
@@ -155,12 +168,12 @@ export const AD_PLAN = {
     label: "Meta campaign setup",
     rows: [
       ["Campaign type", "Sales (Advantage+ or Manual)"],
-      ["Optimization", "Website purchases, 7 day click"],
+      ["Optimization", "Website purchases, 7-day click"],
       ["Who to target", "People who have never bought from you"],
     ],
     launchLabel: "How to launch",
     launchText:
-      "Omni Target pushes this brief to your Meta Ads Manager as a draft. You add your creative, check the budget, and launch when ready. Nothing spends until you turn it on.",
+      "Omni Target pushes this brief to your Meta Ads Manager as a draft. You add your creative, check the budget, and launch when ready. Nothing spends automatically.",
   },
 } as const;
 
@@ -223,7 +236,7 @@ export interface Plan {
   accent?: boolean;
 }
 
-const PLAN_SHARED_FEATURES = [
+export const PLAN_SHARED_FEATURES = [
   "Store scan",
   "Best first product recommendation",
   "Meta campaign brief",
@@ -236,8 +249,9 @@ export const PRICING = {
   title: ["Start free for 7 days.", "Then pick a plan."],
   subhead:
     "Every plan pushes your campaign to Meta Ads Manager as a draft. You add creative, check the budget, and launch when ready.",
+  includedLabel: "Included in every plan",
   trialNote:
-    "7 day free trial on every plan. Trial includes 1 brief and 1 draft push. Full monthly brief limit starts after the trial converts.",
+    "7-day free trial on every plan. Trial includes 1 brief and 1 draft push. Full monthly brief limit starts after the trial converts.",
   plans: [
     {
       slug: "launch",
@@ -245,8 +259,8 @@ export const PRICING = {
       usdMonthly: 18,
       briefsPerMonth: 5,
       audience: "For solo founders testing their first product.",
-      features: ["5 briefs per month", ...PLAN_SHARED_FEATURES],
-      cta: "Start 7 day free trial",
+      features: ["5 briefs per month", "7-day free trial included"],
+      cta: "Start 7-day free trial",
     },
     {
       slug: "growth",
@@ -255,8 +269,8 @@ export const PRICING = {
       briefsPerMonth: 15,
       audience: "For stores testing new products every week.",
       badge: "Most popular",
-      features: ["15 briefs per month", ...PLAN_SHARED_FEATURES],
-      cta: "Start 7 day free trial",
+      features: ["15 briefs per month", "Everything in Launch", "7-day free trial included"],
+      cta: "Start 7-day free trial",
       accent: true,
     },
     {
@@ -265,8 +279,8 @@ export const PRICING = {
       usdMonthly: 79,
       briefsPerMonth: 40,
       audience: "For bigger catalogs and agencies.",
-      features: ["40 briefs per month", ...PLAN_SHARED_FEATURES],
-      cta: "Start 7 day free trial",
+      features: ["40 briefs per month", "Everything in Growth", "7-day free trial included"],
+      cta: "Start 7-day free trial",
     },
   ] satisfies readonly Plan[],
   smallPrint:
@@ -325,14 +339,16 @@ export const FAQ = {
 
 export const FINAL_CTA = {
   title: ["Your orders already show", "which product to lead with."],
-  body: "Connect your Shopify store and review your first Meta campaign draft in about a minute.",
-  primary: "Start 7 day free trial",
+  body: "Connect your Shopify store and review your first Meta campaign draft before you spend.",
+  primary: "Start 7-day free trial",
 } as const;
 
 export const FOOTER = {
   tagline: "Find the product to advertise first, using your own Shopify orders.",
   entity: "Omni Target LTD",
   copyright: "Omni Target LTD. All rights reserved.",
+  sampleNote:
+    "Product examples and figures shown are sample representations, not customer results.",
   disclaimer:
     "Omni Target is an independent application operated by Omni Target LTD and is not affiliated with Meta Platforms, Inc. Shopify is a registered trademark of Shopify Inc.",
 } as const;
@@ -345,10 +361,8 @@ export const PRICING_PAGE = {
   },
   title: ["Start free for 7 days.", "Then pick a plan."],
   body: "Every plan pushes your campaign to Meta Ads Manager as a draft. You add creative, check the budget, and launch when ready. Draft only. You launch. Nothing spends until you turn it on.",
-  trust: ["7 day free trial on every plan", "Billed monthly through Shopify"],
+  trust: ["7-day free trial on every plan", "Billed monthly through Shopify"],
   install: "View on Shopify App Store",
-  estimatePrefix: "Display estimate in",
-  estimateSuffix: "Billed monthly through Shopify in USD.",
   agency: {
     question: "Managing multiple Shopify stores?",
     link: "Contact hello@omnitarget.co",
@@ -361,7 +375,7 @@ export const PRICING_PAGE = {
   },
   comparison: {
     title: ["Compare plans", "side by side."],
-    body: "Every plan starts with a 7 day free trial (1 brief and 1 draft push) and includes store scans, guardrail checks before spend, and draft push to Meta Ads Manager.",
+    body: "Every plan starts with a 7-day free trial (1 brief and 1 draft push) and includes store scans, guardrail checks before spend, and draft push to Meta Ads Manager.",
     scope: "Feature",
   },
   faq: {
@@ -369,6 +383,6 @@ export const PRICING_PAGE = {
   },
   closing: {
     title: ["Your orders already show", "which product to lead with."],
-    body: "Connect your Shopify store and review your first Meta campaign draft in about a minute.",
+    body: "Connect your Shopify store and review your first Meta campaign draft before you spend.",
   },
 } as const;

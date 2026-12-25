@@ -9,12 +9,22 @@ import { ScanCta } from "./ScanCta";
 import { SectionLink } from "./SectionLink";
 import { Logo } from "./ui";
 
-/** Id of the nav section that crosses the middle of the screen. */
-function useSectionInView(enabled: boolean): string | null {
+type NavItem = (typeof NAV_LINKS)[number];
+
+function itemKey(item: NavItem): string {
+  return "to" in item ? item.to : item.hash;
+}
+
+/** Id of the tracked anchor section currently crossing the middle of the viewport. */
+function useSectionInView(ids: readonly string[]): string | null {
   const [current, setCurrent] = useState<string | null>(null);
+  const key = ids.join(",");
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!ids.length) {
+      setCurrent(null);
+      return;
+    }
     const inView = new Set<string>();
     const watcher = new IntersectionObserver(
       (entries) => {
@@ -22,45 +32,64 @@ function useSectionInView(enabled: boolean): string | null {
           if (isIntersecting) inView.add(target.id);
           else inView.delete(target.id);
         }
-        setCurrent(NAV_LINKS.find(({ hash }) => inView.has(hash))?.hash ?? null);
+        setCurrent(ids.find((id) => inView.has(id)) ?? null);
       },
       { rootMargin: "-45% 0px -54% 0px" },
     );
-    for (const { hash } of NAV_LINKS) {
-      const section = document.getElementById(hash);
+    for (const id of ids) {
+      const section = document.getElementById(id);
       if (section) watcher.observe(section);
     }
     return () => {
       watcher.disconnect();
       setCurrent(null);
     };
-  }, [enabled]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   return current;
 }
 
 interface NavLinkProps {
-  hash: string;
+  item: NavItem;
   deferScroll?: boolean;
   children: ReactNode;
   className?: string;
   onClick?: () => void;
 }
 
-/** The pricing page has its own pricing and FAQ, so there these links stay on it. */
-function NavLink({ hash, deferScroll, ...props }: NavLinkProps) {
-  const onPricingPage = useLocation({ select: (location) => location.pathname === "/pricing" });
-  if (hash === "pricing" && onPricingPage) {
+/** Routes "How it works" to /how-it-works, "Pricing" to /#pricing (or /pricing), and "FAQ" to #faq. */
+function NavLink({ item, deferScroll, ...props }: NavLinkProps) {
+  const pathname = useLocation({ select: (location) => location.pathname });
+
+  if ("to" in item) {
+    return (
+      <Link to={item.to} aria-current={pathname === item.to ? "page" : undefined} {...props} />
+    );
+  }
+
+  if (item.hash === "pricing" && pathname === "/pricing") {
     return <Link to="/pricing" aria-current="page" {...props} />;
   }
-  const page = onPricingPage && hash === "faq" ? "/pricing" : "/";
-  return <SectionLink hash={hash} page={page} deferScroll={deferScroll} {...props} />;
+
+  const page = item.hash === "faq" ? (pathname === "/pricing" ? "/pricing" : "/how-it-works") : "/";
+
+  return <SectionLink hash={item.hash} page={page} deferScroll={deferScroll} {...props} />;
 }
 
 export function SiteNav() {
   const pathname = useLocation({ select: (location) => location.pathname });
-  const section = useSectionInView(pathname === "/");
-  const current = pathname === "/pricing" ? "pricing" : section;
+  const trackedIds =
+    pathname === "/"
+      ? (["pricing"] as const)
+      : pathname === "/how-it-works" || pathname === "/pricing"
+        ? (["faq"] as const)
+        : ([] as const);
+  const section = useSectionInView(trackedIds);
+
+  const current =
+    section ??
+    (pathname === "/how-it-works" ? "/how-it-works" : pathname === "/pricing" ? "pricing" : null);
 
   return (
     <motion.header
@@ -82,20 +111,23 @@ export function SiteNav() {
         </Link>
 
         <nav aria-label="Main" className="flex items-center gap-8 max-nav:hidden lg:gap-10">
-          {NAV_LINKS.map(({ label, hash }) => (
-            <NavLink key={hash} hash={hash} className="relative py-2 text-sm font-medium text-ink">
-              <span className="link-line">{label}</span>
-              {current === hash && (
-                <motion.span
-                  key={pathname}
-                  layoutId={pathname === "/" ? "nav-dot" : undefined}
-                  aria-hidden="true"
-                  className="absolute -bottom-0.5 left-1/2 -ml-[3px] size-1.5 rounded-full bg-ink"
-                  transition={{ duration: 0.3, ease: EASE_ENTER }}
-                />
-              )}
-            </NavLink>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const key = itemKey(item);
+            return (
+              <NavLink key={key} item={item} className="relative py-2 text-sm font-medium text-ink">
+                <span className="link-line">{item.label}</span>
+                {current === key && (
+                  <motion.span
+                    key={pathname}
+                    layoutId="nav-dot"
+                    aria-hidden="true"
+                    className="absolute -bottom-0.5 left-1/2 -ml-[3px] size-1.5 rounded-full bg-ink"
+                    transition={{ duration: 0.3, ease: EASE_ENTER }}
+                  />
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="flex items-center justify-self-end max-nav:hidden">
@@ -121,17 +153,27 @@ function MobileMenu() {
   const pathname = useLocation({ select: (location) => location.pathname });
   const pendingScrollRef = useRef<{ hash?: string; top?: boolean; nav?: boolean } | null>(null);
 
-  const handleSelectLink = (hash: string) => {
-    const onPricingPage = pathname === "/pricing";
-    const staysOnPricing = onPricingPage && (hash === "pricing" || hash === "faq");
-    const staysOnHome = pathname === "/";
+  const handleSelectItem = (item: NavItem) => {
+    if ("to" in item) {
+      pendingScrollRef.current = pathname === item.to ? { top: true } : { nav: true };
+      setOpen(false);
+      return;
+    }
 
-    if (staysOnPricing && hash === "pricing") {
-      pendingScrollRef.current = { top: true };
-    } else if (staysOnHome || staysOnPricing) {
-      pendingScrollRef.current = { hash };
-    } else {
-      pendingScrollRef.current = { nav: true };
+    if (item.hash === "pricing") {
+      if (pathname === "/pricing") {
+        pendingScrollRef.current = { top: true };
+      } else if (pathname === "/") {
+        pendingScrollRef.current = { hash: "pricing" };
+      } else {
+        pendingScrollRef.current = { nav: true };
+      }
+    } else if (item.hash === "faq") {
+      if (pathname === "/how-it-works" || pathname === "/pricing") {
+        pendingScrollRef.current = { hash: "faq" };
+      } else {
+        pendingScrollRef.current = { nav: true };
+      }
     }
     setOpen(false);
   };
@@ -198,7 +240,16 @@ function MobileMenu() {
         >
           <Dialog.Title className="sr-only">Menu</Dialog.Title>
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink/10">
-            <Logo className="h-7" />
+            <Link
+              to="/"
+              aria-label="Omni Target home"
+              onClick={() => {
+                pendingScrollRef.current = pathname === "/" ? { top: true } : { nav: true };
+                setOpen(false);
+              }}
+            >
+              <Logo className="h-7" />
+            </Link>
             <Dialog.Close
               aria-label="Close menu"
               className="-mr-2 grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-mist active:scale-95"
@@ -208,15 +259,27 @@ function MobileMenu() {
           </div>
 
           <nav aria-label="Main" className="mt-4 divide-y divide-ink/12 border-b border-ink/12">
-            {NAV_LINKS.map(({ label, hash }) => (
+            <Link
+              to="/"
+              aria-current={pathname === "/" ? "page" : undefined}
+              onClick={() => {
+                pendingScrollRef.current = pathname === "/" ? { top: true } : { nav: true };
+                setOpen(false);
+              }}
+              className="flex items-center justify-between py-4 font-display text-[26px] leading-[1.2] font-bold tracking-[-0.025em] text-ink"
+            >
+              Home
+              <ChevronRight aria-hidden="true" className="size-5 text-ink/45" strokeWidth={2} />
+            </Link>
+            {NAV_LINKS.map((item) => (
               <NavLink
-                key={hash}
-                hash={hash}
+                key={itemKey(item)}
+                item={item}
                 deferScroll
-                onClick={() => handleSelectLink(hash)}
+                onClick={() => handleSelectItem(item)}
                 className="flex items-center justify-between py-4 font-display text-[26px] leading-[1.2] font-bold tracking-[-0.025em] text-ink"
               >
-                {label}
+                {item.label}
                 <ChevronRight aria-hidden="true" className="size-5 text-ink/45" strokeWidth={2} />
               </NavLink>
             ))}

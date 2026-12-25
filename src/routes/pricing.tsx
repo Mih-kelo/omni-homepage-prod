@@ -7,7 +7,6 @@ import { FinalCta } from "@/components/landing/FinalCta";
 import { Headline, Reveal } from "@/components/landing/motion";
 import { PackPicker } from "@/components/landing/PackPicker";
 import { ShopifyLink } from "@/components/landing/ui";
-import { useCurrency } from "@/components/landing/useCurrency";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/pricing")({
@@ -16,7 +15,6 @@ export const Route = createFileRoute("/pricing")({
 });
 
 function PricingPage() {
-  const currency = useCurrency();
   const { title, body, trust, install, faq, closing } = PRICING_PAGE;
   return (
     <>
@@ -42,8 +40,8 @@ function PricingPage() {
           </ShopifyLink>
         </Reveal>
       </header>
-      <PackPicker currency={currency} />
-      <ComparePacks currency={currency} />
+      <PackPicker />
+      <ComparePacks />
       <Faq title={faq.title} />
       <FinalCta title={closing.title} body={closing.body} />
     </>

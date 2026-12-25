@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import adPhoto from "@/assets/landing/ad-necklace.webp";
 import necklace from "@/assets/landing/necklace.webp";
 import { cn } from "@/lib/utils";
-import { AD_PLAN, DRAFT_TRUTH_LINE, HOOKS, SAMPLE_LABEL } from "./content";
+import { AD_PLAN, DRAFT_TRUTH_LINE, HOOKS } from "./content";
 import { EASE_ENTER, ONCE } from "./easing";
 import { CountUp, Headline, Reveal } from "./motion";
 
@@ -64,10 +64,6 @@ export function AdPlan() {
                 className="w-full max-w-[132px] justify-self-end object-contain"
               />
             </div>
-
-            <p className="mt-4 border-t border-ink/20 pt-3 text-[12px] leading-[1.4] font-semibold text-ink">
-              {SAMPLE_LABEL}
-            </p>
           </Tile>
 
           {/* Three angles to test: clean list without tag badges */}
@@ -92,9 +88,6 @@ export function AdPlan() {
                 </li>
               ))}
             </ol>
-            <p className="mt-auto border-t border-ink/10 pt-3 text-[12px] leading-[1.4] text-ink/78">
-              {SAMPLE_LABEL}
-            </p>
           </Tile>
 
           {/* Sample Feed Ad Preview */}
@@ -107,7 +100,6 @@ export function AdPlan() {
               <span className="text-[12px] font-medium text-white/80">{ad.platform}</span>
             </div>
             <AdPreview />
-            <p className="mt-3 px-1 text-[12px] leading-[1.4] text-white/85">{SAMPLE_LABEL}</p>
           </Tile>
 
           {/* Starting budget */}
@@ -124,9 +116,6 @@ export function AdPlan() {
               </span>
             </p>
             <p className="mt-2.5 text-[14px] leading-[1.45] text-ink/80">{budget.note}</p>
-            <p className="mt-auto border-t border-ink/10 pt-3 text-[12px] leading-[1.4] text-ink/78">
-              {SAMPLE_LABEL}
-            </p>
           </Tile>
 
           {/* Checks before you spend */}
@@ -147,9 +136,6 @@ export function AdPlan() {
                 </li>
               ))}
             </ul>
-            <p className="mt-auto border-t border-ink/10 pt-3 text-[12px] leading-[1.4] text-ink/78">
-              {SAMPLE_LABEL}
-            </p>
           </Tile>
 
           {/* Meta campaign setup + How to launch (full-width balanced bottom bar on desktop) */}

@@ -10,7 +10,10 @@ interface FinalCtaProps {
 /** Focused closing call to action: subtle top glow, headline, one clean line, CTA, and muted draft note. */
 export function FinalCta({ title = FINAL_CTA.title, body = FINAL_CTA.body }: FinalCtaProps) {
   return (
-    <section aria-labelledby="cta-title" className="bg-white py-12 md:py-16 lg:py-24">
+    <section
+      aria-labelledby="cta-title"
+      className="bg-white pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-8 lg:pb-20"
+    >
       <div className="shell">
         <div className="relative overflow-clip rounded-[28px] bg-ink px-6 py-12 text-center text-white sm:px-10 md:py-16">
           <div

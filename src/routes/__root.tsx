@@ -9,7 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 
-import { FAQ, SITE_URL } from "@/components/landing/content";
+import { SITE_URL } from "@/components/landing/content";
 import { SiteShell } from "@/components/landing/SiteShell";
 import appCss from "../styles.css?url";
 
@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Omni Target | Know What to Advertise Before You Spend on Meta" },
+      { title: "Omni Target | Know what to advertise before you spend on Meta" },
       { name: "author", content: "Omni Target" },
       { name: "robots", content: "max-image-preview:large" },
       { property: "og:type", content: "website" },
@@ -154,7 +154,7 @@ gtag('config', 'G-MTXLCEKC54');`,
                   url: "https://www.omnitarget.co",
                   logo: `${SITE_URL}/android-chrome-512x512.png`,
                   description:
-                    "Find the product to advertise first using your Shopify orders, then push a draft campaign to Meta Ads Manager.",
+                    "Omni Target is a Shopify app that finds the product first-time buyers start with and pushes your Meta campaign to Ads Manager as a draft. 7-day free trial.",
                   sameAs: ["https://apps.shopify.com/omni-target"],
                 },
                 {
@@ -173,7 +173,7 @@ gtag('config', 'G-MTXLCEKC54');`,
                   applicationCategory: "BusinessApplication",
                   operatingSystem: "Shopify",
                   description:
-                    "Know what to advertise before you spend on Meta. Turn your Shopify order history into a Meta campaign pushed to Ads Manager as a draft.",
+                    "Omni Target is a Shopify app that finds the product first-time buyers start with and pushes your Meta campaign to Ads Manager as a draft. 7-day free trial.",
                   url: "https://www.omnitarget.co",
                   offers: {
                     "@type": "AggregateOffer",
@@ -181,18 +181,6 @@ gtag('config', 'G-MTXLCEKC54');`,
                     highPrice: "79",
                     priceCurrency: "USD",
                   },
-                },
-                {
-                  "@type": "FAQPage",
-                  "@id": "https://www.omnitarget.co/#faq",
-                  mainEntity: FAQ.items.map((item) => ({
-                    "@type": "Question",
-                    name: item.q,
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: item.a,
-                    },
-                  })),
                 },
               ],
             }),

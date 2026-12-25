@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { AlertTriangle, PackageX, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { GUARDRAILS, SAMPLE_LABEL } from "./content";
+import { GUARDRAILS } from "./content";
 import { EASE_ENTER, ONCE } from "./easing";
 import { CountUp, Headline, Reveal } from "./motion";
 
@@ -97,9 +97,6 @@ export function Guardrails() {
             <p className="mt-2 text-[13.5px] leading-[1.35] font-semibold text-white">
               {followUp.stat.label}
             </p>
-            <p className="mt-2.5 border-t border-white/14 pt-2.5 text-[11.5px] leading-[1.35] text-white/85">
-              {SAMPLE_LABEL}
-            </p>
           </div>
         </motion.div>
       </div>
@@ -185,7 +182,6 @@ function RepeatTrapVisual() {
           transition={{ duration: 0.45, ease: EASE_ENTER, delay: 0.45 }}
         />
       </div>
-      <p className="mt-2.5 text-[11.5px] leading-[1.35] text-ink/78">{SAMPLE_LABEL}</p>
     </div>
   );
 }
@@ -218,9 +214,6 @@ function StockDepthVisual() {
           </div>
         ))}
       </div>
-      <p className="mt-3 border-t border-white/14 pt-2.5 text-[11.5px] leading-[1.35] text-white/85">
-        {SAMPLE_LABEL}
-      </p>
     </div>
   );
 }
@@ -246,7 +239,6 @@ function ReturnThresholdVisual() {
           style={{ left: "60%" }}
         />
       </div>
-      <p className="mt-2.5 text-[11.5px] leading-[1.35] text-ink/78">{SAMPLE_LABEL}</p>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { DRAFT_TRUTH_LINE, HOOKS, SAMPLE_LABEL, STEPS } from "./content";
+import { DRAFT_TRUTH_LINE, HOOKS, STEPS } from "./content";
 import { EASE_ENTER } from "./easing";
 
 const { cardHeader, values } = STEPS.launch;
@@ -67,7 +67,6 @@ export function MetaLaunchCard() {
       <p className="mt-2.5 rounded-lg bg-mist px-2.5 py-1.5 text-[11.5px] leading-[1.4] font-semibold text-ink">
         {DRAFT_TRUTH_LINE}
       </p>
-      <p className="mt-2 text-[11.5px] leading-[1.35] text-ink/78">{SAMPLE_LABEL}</p>
     </div>
   );
 }

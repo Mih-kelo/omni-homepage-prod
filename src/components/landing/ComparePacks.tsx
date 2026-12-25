@@ -2,7 +2,6 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRICING, PRICING_PAGE } from "./content";
 import { Headline, Reveal } from "./motion";
-import type { CurrencyState } from "./useCurrency";
 
 /** Column index of Growth (Most popular), counted like table cells: 0 is the feature name. */
 const HIGHLIGHTED = 2;
@@ -23,30 +22,23 @@ function Cell({ value, highlighted }: { value: string; highlighted: boolean }) {
   );
 }
 
-interface ComparePacksProps {
-  currency: CurrencyState;
-}
-
-export function ComparePacks({ currency }: ComparePacksProps) {
-  const { code, format } = currency;
+export function ComparePacks() {
   const [launch, growth, scale] = PRICING.plans;
 
   const columns = [
-    `${launch.name} (${format(launch.usdMonthly)}/mo)`,
-    `${growth.name} (${format(growth.usdMonthly)}/mo)`,
-    `${scale.name} (${format(scale.usdMonthly)}/mo)`,
+    `${launch.name} ($${launch.usdMonthly}/mo)`,
+    `${growth.name} ($${growth.usdMonthly}/mo)`,
+    `${scale.name} ($${scale.usdMonthly}/mo)`,
   ];
-
-  const priceRowLabel = code === "USD" ? "Monthly price (USD)" : `Monthly price (est. ${code})`;
 
   const rows: readonly (readonly string[])[] = [
     [
-      priceRowLabel,
-      `${format(launch.usdMonthly)} / month`,
-      `${format(growth.usdMonthly)} / month`,
-      `${format(scale.usdMonthly)} / month`,
+      "Monthly price (USD)",
+      `$${launch.usdMonthly} / month`,
+      `$${growth.usdMonthly} / month`,
+      `$${scale.usdMonthly} / month`,
     ],
-    ["7 day free trial", "1 brief, 1 draft push", "1 brief, 1 draft push", "1 brief, 1 draft push"],
+    ["7-day free trial", "1 brief, 1 draft push", "1 brief, 1 draft push", "1 brief, 1 draft push"],
     ["Monthly brief limit", "5 briefs / month", "15 briefs / month", "40 briefs / month"],
     ["Store scan", "✓", "✓", "✓"],
     ["Best first product recommendation", "✓", "✓", "✓"],

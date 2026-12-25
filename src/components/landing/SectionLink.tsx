@@ -5,7 +5,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 interface SectionLinkProps {
   /** Id of a section on `page`. */
   hash: string;
-  page?: "/" | "/pricing";
+  page?: "/" | "/pricing" | "/how-it-works";
   /** Skip immediate scroll so a closing modal/menu can scroll once body lock releases. */
   deferScroll?: boolean;
   children: ReactNode;

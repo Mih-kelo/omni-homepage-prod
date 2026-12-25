@@ -81,7 +81,7 @@ const SECTIONS: readonly LegalSection[] = [
       <>
         <p>
           Omni Target offers monthly subscription plans (Launch at $18/month for 5 briefs, Growth at
-          $39/month for 15 briefs, and Scale at $79/month for 40 briefs), each starting with a 7 day
+          $39/month for 15 briefs, and Scale at $79/month for 40 briefs), each starting with a 7-day
           free trial that includes 1 brief and 1 draft push. Full monthly brief limits start after
           the trial converts. Cancel before day 7 and you pay nothing. Subscriptions are billed
           monthly in USD ($) through Shopify Billing on your Shopify invoice, plus any applicable

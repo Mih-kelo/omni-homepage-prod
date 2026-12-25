@@ -9,8 +9,25 @@ interface FaqProps {
 
 /** Clean accessible accordion FAQ inside a crisp white card, with email contact underneath. */
 export function Faq({ title = [FAQ.title] }: FaqProps) {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-mist py-12 md:py-16 lg:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="shell lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-14">
         <div className="lg:sticky lg:top-24">
           <Headline
