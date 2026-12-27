@@ -6,6 +6,29 @@ export const SHOPIFY_REVIEWS_URL = "https://apps.shopify.com/omni-target/reviews
 export const LOGIN_URL = "https://app.omnitarget.co/login";
 export const SUPPORT_EMAIL = "hello@omnitarget.co";
 
+export const SOCIAL_LINKS = [
+  {
+    id: "instagram",
+    label: "Omni Target on Instagram",
+    href: "https://www.instagram.com/omnitarget",
+  },
+  {
+    id: "facebook",
+    label: "Omni Target on Facebook",
+    href: "https://www.facebook.com/omnitarget1",
+  },
+  {
+    id: "x",
+    label: "Omni Target on X",
+    href: "https://x.com/omni_target",
+  },
+  {
+    id: "linkedin",
+    label: "Omni Target on LinkedIn",
+    href: "https://www.linkedin.com/company/omni-target",
+  },
+] as const;
+
 export const DRAFT_TRUTH_LINE = "Draft only. You launch. Nothing spends until you turn it on.";
 
 /** Top navigation destinations. */

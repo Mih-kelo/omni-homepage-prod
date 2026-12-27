@@ -9,7 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 
-import { SITE_URL } from "@/components/landing/content";
+import { SHOPIFY_APP_URL, SITE_URL, SOCIAL_LINKS } from "@/components/landing/content";
 import { SiteShell } from "@/components/landing/SiteShell";
 import appCss from "../styles.css?url";
 
@@ -155,7 +155,7 @@ gtag('config', 'G-MTXLCEKC54');`,
                   logo: `${SITE_URL}/android-chrome-512x512.png`,
                   description:
                     "Omni Target is a Shopify app that finds the product first-time buyers start with and pushes your Meta campaign to Ads Manager as a draft. 7-day free trial.",
-                  sameAs: ["https://apps.shopify.com/omni-target"],
+                  sameAs: [SHOPIFY_APP_URL, ...SOCIAL_LINKS.map((s) => s.href)],
                 },
                 {
                   "@type": "WebSite",
